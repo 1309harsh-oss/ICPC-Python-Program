@@ -1,19 +1,11 @@
-import sys
+import math
 
+A, B, C, D = map(int, input().split())
 
-data = sys.stdin.read().strip().split()
-if len(data) < 2:
-    try:
-        data = input().strip().split()
-    except EOFError:
-        sys.exit()
+left = B * math.log(A)
+right = D * math.log(C)
 
-if len(data) < 2:
-    sys.exit()
-
-try:
-    x, y = map(int, data[:2])
-except ValueError:
-    sys.exit()
-
-print("Yes" if x >= y else "No")
+if left > right:
+    print("YES")
+else:
+    print("NO")
